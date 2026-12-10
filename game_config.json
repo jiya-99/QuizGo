@@ -1,0 +1,861 @@
+{
+  "_comment": "第十五節尚未定案之可調整設定與統一遊戲設定檔",
+  "configurable_rules": {
+    "min_players": 2,
+    "max_players": 4,
+    "max_rounds": 8,
+    "turn_seconds": 60,
+    "answer_seconds": 20,
+    "duel_seconds": 15,
+    "room_idle_warn_seconds": 540,
+    "room_idle_dissolve_seconds": 600,
+    "insufficient_player_countdown_seconds": 120,
+    "offline_quit_seconds": 180,
+    "rematch_invite_seconds": 60,
+    "turn_timeout_policy": {
+      "unrolled": "auto_roll_then_resolve",
+      "unbought_property": "skip_purchase",
+      "unselected_upgrade": "skip_upgrade"
+    },
+    "same_price_sell_order": "tile_index_asc",
+    "special_challenge_mode": "mixed_in_event_pool",
+    "abilities_enabled": true
+  },
+  "economy": {
+    "initial_coins": 100,
+    "start_pass_bonus": 20,
+    "correct_answer_discount": 0.8,
+    "upgrade_cost_ratio": {
+      "1_to_2": 0.4,
+      "2_to_3": 0.7
+    },
+    "sell_refund_ratio": 0.5,
+    "fixed_toll_amount": {
+      "1": 10,
+      "2": 20,
+      "3": 40
+    },
+    "scoring": {
+      "territory_points": {
+        "1": 5,
+        "2": 10,
+        "3": 20
+      },
+      "coin_bonus_divisor": 10,
+      "coin_bonus_cap": 30
+    }
+  },
+  "characters": [
+    {
+      "id": 0,
+      "name": "臺灣黑熊",
+      "emoji": "🐻",
+      "color": "#FF986B",
+      "tag": "山林守護者",
+      "desc": "胸前白色 V 字領毛，沉穩可靠。",
+      "ability": {
+        "category": "防禦",
+        "trigger": "active",
+        "max_uses": 1,
+        "effect_key": "exempt_toll_once",
+        "value": 1,
+        "summary": "主動：免除一次過路費（每局 1 次）"
+      }
+    },
+    {
+      "id": 1,
+      "name": "梅花鹿",
+      "emoji": "🦌",
+      "color": "#E5954F",
+      "tag": "溫柔旅人",
+      "desc": "頭頂優雅鹿角與白色斑點，步伐輕盈。",
+      "ability": {
+        "category": "幸運",
+        "trigger": "passive",
+        "max_uses": null,
+        "effect_key": "reward_bonus_and_less_retreat",
+        "reward_bonus": 0.2,
+        "retreat_reduce": 1,
+        "summary": "被動：獎勵事件獎勵 +20%、強制後退事件少退 1 格"
+      }
+    },
+    {
+      "id": 2,
+      "name": "城市探險家",
+      "emoji": "🧭",
+      "color": "#3B82F6",
+      "tag": "在地通",
+      "desc": "背著行囊穿梭臺灣巷弄，對歷史瞭若指掌。",
+      "ability": {
+        "category": "移動",
+        "trigger": "active",
+        "max_uses": 1,
+        "effect_key": "exempt_forced_move_once",
+        "value": 1,
+        "summary": "主動：免除一次後退或送回起點的位移（每局 1 次）"
+      }
+    },
+    {
+      "id": 3,
+      "name": "綠蠵龜",
+      "emoji": "🐢",
+      "color": "#34B37A",
+      "tag": "悠游智者",
+      "desc": "背負立體龜甲與鰭狀四肢，穩紮穩打。",
+      "ability": {
+        "category": "防禦",
+        "trigger": "passive",
+        "max_uses": null,
+        "effect_key": "forced_event_loss_reduction",
+        "value": 0.15,
+        "summary": "被動：強制事件的城市幣損失減少 15%"
+      }
+    },
+    {
+      "id": 4,
+      "name": "文青攝影師",
+      "emoji": "📷",
+      "color": "#EC4899",
+      "tag": "風景捕手",
+      "desc": "帶著單眼相機的旅人，捕捉城市每個角落。",
+      "ability": {
+        "category": "知識",
+        "trigger": "passive",
+        "max_uses": null,
+        "effect_key": "extra_answer_seconds",
+        "value": 5,
+        "summary": "被動：每題作答時間增加 +5 秒"
+      }
+    },
+    {
+      "id": 5,
+      "name": "單車騎士",
+      "emoji": "🚴",
+      "color": "#22B8CF",
+      "tag": "行動派",
+      "desc": "戴著安全帽與斜背包的活力騎士，行動力十足。",
+      "ability": {
+        "category": "移動",
+        "trigger": "active",
+        "max_uses": 2,
+        "effect_key": "extra_step_after_roll",
+        "value": 1,
+        "summary": "主動：擲骰後可選擇多走 1 步（每局 2 次）"
+      }
+    },
+    {
+      "id": 6,
+      "name": "學院旅人",
+      "emoji": "🎀",
+      "color": "#9B72E8",
+      "tag": "元氣學霸",
+      "desc": "綁著高馬尾與蝴蝶結的元氣旅人，知識淵博。",
+      "ability": {
+        "category": "知識",
+        "trigger": "active",
+        "max_uses": 3,
+        "effect_key": "eliminate_wrong_option",
+        "value": 1,
+        "summary": "主動：答題時排除 1 個錯誤選項（每局 3 次）"
+      }
+    },
+    {
+      "id": 7,
+      "name": "甜點美食家",
+      "emoji": "🍓",
+      "color": "#F43F5E",
+      "tag": "夜市達人",
+      "desc": "熱愛逛遍臺灣夜市與老街甜品的美食家。",
+      "ability": {
+        "category": "經濟",
+        "trigger": "passive",
+        "max_uses": null,
+        "effect_key": "consume_event_cost_reduction",
+        "value": 0.2,
+        "summary": "被動：消費類事件支付金額減少 20%"
+      }
+    }
+  ],
+  "cities": [
+    {
+      "id": 0,
+      "name": "臺北市",
+      "theme": "現代都會",
+      "desc": "臺北 101、高架捷運與現代商圈林立，體驗都會節奏與文創街區。",
+      "event_cost": 80,
+      "event_reward": 30,
+      "tiles": [
+        {
+          "idx": 0,
+          "type": "start",
+          "name": "起點",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "從臺北車站周邊啟程，每次經過領取 20 城市幣！"
+        },
+        {
+          "idx": 1,
+          "type": "property",
+          "name": "西門町",
+          "tier": 2,
+          "property_price": 150,
+          "intro": "紅磚八角樓與西門徒步區，年輕文化與街頭藝術聚集地。"
+        },
+        {
+          "idx": 2,
+          "type": "event",
+          "name": "西門街頭",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：西門紅樓前常有街頭藝人與快閃活動。"
+        },
+        {
+          "idx": 3,
+          "type": "property",
+          "name": "龍山寺",
+          "tier": 2,
+          "property_price": 140,
+          "intro": "萬華百年信仰中心，保留精緻石雕與木作工藝。"
+        },
+        {
+          "idx": 4,
+          "type": "property",
+          "name": "大稻埕",
+          "tier": 2,
+          "property_price": 150,
+          "intro": "清末北臺灣茶葉與南北貨集散地，迪化街紅磚洋樓林立。"
+        },
+        {
+          "idx": 5,
+          "type": "property",
+          "name": "臺北車站",
+          "tier": 1,
+          "property_price": 120,
+          "intro": "全臺重要交通樞紐，連結高鐵、臺鐵與多條捷運。"
+        },
+        {
+          "idx": 6,
+          "type": "property",
+          "name": "華山1914",
+          "tier": 1,
+          "property_price": 120,
+          "intro": "前身為日治時期臺北酒廠，現為藝文展覽與文創聚落。"
+        },
+        {
+          "idx": 7,
+          "type": "property",
+          "name": "永康街",
+          "tier": 1,
+          "property_price": 130,
+          "intro": "以牛肉麵、小籠包與芒果冰聞名的國際美食街區。"
+        },
+        {
+          "idx": 8,
+          "type": "event",
+          "name": "捷運尖峰",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：尖峰時段的都會交通與通勤插曲。"
+        },
+        {
+          "idx": 9,
+          "type": "property",
+          "name": "中正紀念堂",
+          "tier": 2,
+          "property_price": 150,
+          "intro": "藍色八角琉璃瓦建築與自由廣場，舉辦各式藝文慶典。"
+        },
+        {
+          "idx": 10,
+          "type": "property",
+          "name": "士林夜市",
+          "tier": 2,
+          "property_price": 140,
+          "intro": "發源自慈諴宮周邊的北臺灣經典觀光夜市。"
+        },
+        {
+          "idx": 11,
+          "type": "property",
+          "name": "故宮博物院",
+          "tier": 3,
+          "property_price": 180,
+          "intro": "典藏翠玉白菜、肉形石等珍貴文物的世界級博物館。"
+        },
+        {
+          "idx": 12,
+          "type": "property",
+          "name": "北投溫泉",
+          "tier": 2,
+          "property_price": 150,
+          "intro": "擁有地熱谷與珍貴北投石的百年溫泉鄉。"
+        },
+        {
+          "idx": 13,
+          "type": "property",
+          "name": "松菸文創",
+          "tier": 1,
+          "property_price": 130,
+          "intro": "由松山菸廠轉型而成的設計與手作文化基地。"
+        },
+        {
+          "idx": 14,
+          "type": "event",
+          "name": "信義商圈",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：百貨林立的信義區常有週年慶與抽獎活動。"
+        },
+        {
+          "idx": 15,
+          "type": "property",
+          "name": "大安森林公園",
+          "tier": 1,
+          "property_price": 120,
+          "intro": "臺北市中心的綠色之肺，生態池與音樂台相伴。"
+        },
+        {
+          "idx": 16,
+          "type": "property",
+          "name": "貓空纜車",
+          "tier": 1,
+          "property_price": 120,
+          "intro": "從動物園站搭乘纜車上山品茗木柵鐵觀音。"
+        },
+        {
+          "idx": 17,
+          "type": "property",
+          "name": "陽明山竹子湖",
+          "tier": 2,
+          "property_price": 140,
+          "intro": "春季海芋花海與火山地熱景觀交織的山林秘境。"
+        },
+        {
+          "idx": 18,
+          "type": "property",
+          "name": "象山步道",
+          "tier": 2,
+          "property_price": 150,
+          "intro": "眺望臺北盆地與 101 夕陽天際線的熱門登山步道。"
+        },
+        {
+          "idx": 19,
+          "type": "property",
+          "name": "臺北101",
+          "tier": 3,
+          "property_price": 200,
+          "intro": "臺北市指標摩天大樓，內部設有 660 公噸抗風阻尼器。"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "臺中市",
+      "theme": "文創綠意",
+      "desc": "國家歌劇院、草悟道綠園道與逢甲夜市交織的宜居文創城市。",
+      "event_cost": 60,
+      "event_reward": 30,
+      "tiles": [
+        {
+          "idx": 0,
+          "type": "start",
+          "name": "起點",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "從臺中舊城區出發，展開綠意與美食之旅！"
+        },
+        {
+          "idx": 1,
+          "type": "property",
+          "name": "臺中公園",
+          "tier": 1,
+          "property_price": 100,
+          "intro": "建於 1908 年的湖心亭是臺中市最具代表性的百年地標。"
+        },
+        {
+          "idx": 2,
+          "type": "property",
+          "name": "第二市場",
+          "tier": 1,
+          "property_price": 100,
+          "intro": "六角樓放射通道下的經典市場美食與東泉辣椒醬滋味。"
+        },
+        {
+          "idx": 3,
+          "type": "event",
+          "name": "逢甲夜市",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：逢甲大學周邊夜市美食與驚喜消費。"
+        },
+        {
+          "idx": 4,
+          "type": "property",
+          "name": "一中商圈",
+          "tier": 1,
+          "property_price": 110,
+          "intro": "緊鄰臺中一中的青春商圈，手搖飲與創意小吃林立。"
+        },
+        {
+          "idx": 5,
+          "type": "property",
+          "name": "科博館",
+          "tier": 2,
+          "property_price": 120,
+          "intro": "國立自然科學博物館，大廳會動的暴龍模型深受大小朋友喜愛。"
+        },
+        {
+          "idx": 6,
+          "type": "event",
+          "name": "草悟道市集",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：週末文創市集與街頭表演熱鬧登場。"
+        },
+        {
+          "idx": 7,
+          "type": "property",
+          "name": "審計新村",
+          "tier": 2,
+          "property_price": 120,
+          "intro": "由省府員工宿舍改造而成的青創基地與文創聚落。"
+        },
+        {
+          "idx": 8,
+          "type": "property",
+          "name": "宮原眼科",
+          "tier": 2,
+          "property_price": 130,
+          "intro": "日治時期眼科醫院紅磚建築重生，變身書櫃造型伴手禮名店。"
+        },
+        {
+          "idx": 9,
+          "type": "property",
+          "name": "彩虹眷村",
+          "tier": 1,
+          "property_price": 110,
+          "intro": "彩虹爺爺親手彩繪的繽紛童趣巷弄，充滿生命力。"
+        },
+        {
+          "idx": 10,
+          "type": "property",
+          "name": "東海大學",
+          "tier": 2,
+          "property_price": 120,
+          "intro": "校園內的路思義教堂為臺灣現代主義建築經典。"
+        },
+        {
+          "idx": 11,
+          "type": "property",
+          "name": "秋紅谷",
+          "tier": 1,
+          "property_price": 110,
+          "intro": "兼具都市滯洪功能與下凹式湖景步道的特色公園。"
+        },
+        {
+          "idx": 12,
+          "type": "property",
+          "name": "國家歌劇院",
+          "tier": 3,
+          "property_price": 160,
+          "intro": "伊東豊雄設計的美聲涵洞，全棟無樑柱曲面牆體。"
+        },
+        {
+          "idx": 13,
+          "type": "event",
+          "name": "臺灣大道",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：串聯山海屯區的主要幹道交通際遇。"
+        },
+        {
+          "idx": 14,
+          "type": "property",
+          "name": "綠川水岸",
+          "tier": 1,
+          "property_price": 100,
+          "intro": "整治後成為市區親水散步廊道，夜晚光影迷人。"
+        },
+        {
+          "idx": 15,
+          "type": "property",
+          "name": "霧峰林家",
+          "tier": 2,
+          "property_price": 130,
+          "intro": "清代臺灣規模宏偉的官宅閩南三合院與大花廳。"
+        },
+        {
+          "idx": 16,
+          "type": "property",
+          "name": "大坑步道",
+          "tier": 1,
+          "property_price": 100,
+          "intro": "以相思圓木棧道聞名的臺中後花園登山勝地。"
+        },
+        {
+          "idx": 17,
+          "type": "property",
+          "name": "豐原廟東",
+          "tier": 1,
+          "property_price": 110,
+          "intro": "慈濟宮旁的經典老街小吃聚落，排骨酥麵遠近馳名。"
+        },
+        {
+          "idx": 18,
+          "type": "property",
+          "name": "臺中港摩天輪",
+          "tier": 2,
+          "property_price": 120,
+          "intro": "緊鄰海岸線的海景地標，能俯瞰臺中港與風車夕陽。"
+        },
+        {
+          "idx": 19,
+          "type": "property",
+          "name": "高美濕地",
+          "tier": 3,
+          "property_price": 150,
+          "intro": "雲林莞草與整排風力發電機組映照夕陽的生態秘境。"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "臺南市",
+      "theme": "古都文化",
+      "desc": "紅磚古蹟、五條港老街與牛肉湯美食交織的臺灣文化古都。",
+      "event_cost": 50,
+      "event_reward": 25,
+      "tiles": [
+        {
+          "idx": 0,
+          "type": "start",
+          "name": "起點",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "從府城中心出發，走進 400 年歷史街巷！"
+        },
+        {
+          "idx": 1,
+          "type": "property",
+          "name": "臺南孔廟",
+          "tier": 2,
+          "property_price": 110,
+          "intro": "擁有「全臺首學」匾額與下馬碑的清代最高學府。"
+        },
+        {
+          "idx": 2,
+          "type": "event",
+          "name": "國華街小吃",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：排隊美食林立的府城美食一級戰區。"
+        },
+        {
+          "idx": 3,
+          "type": "property",
+          "name": "林百貨",
+          "tier": 2,
+          "property_price": 110,
+          "intro": "1932 年開幕的五棧樓仔，頂樓仍保留末廣社神社鳥居。"
+        },
+        {
+          "idx": 4,
+          "type": "property",
+          "name": "赤崁樓",
+          "tier": 3,
+          "property_price": 140,
+          "intro": "前身為荷蘭普羅民遮城，見證府城數百年政權更迭。"
+        },
+        {
+          "idx": 5,
+          "type": "property",
+          "name": "神農街",
+          "tier": 1,
+          "property_price": 90,
+          "intro": "五條港舊名北勢街，保存清代與日治街屋及燈籠夜景。"
+        },
+        {
+          "idx": 6,
+          "type": "property",
+          "name": "南美二館",
+          "tier": 2,
+          "property_price": 110,
+          "intro": "純白堆疊方盒搭配鳳凰花碎形遮蔭屋頂的當代美術館。"
+        },
+        {
+          "idx": 7,
+          "type": "event",
+          "name": "老街導覽",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：跟著文史志工穿街走巷聽故事。"
+        },
+        {
+          "idx": 8,
+          "type": "property",
+          "name": "花園夜市",
+          "tier": 2,
+          "property_price": 110,
+          "intro": "大大武花大武花口訣中的超人氣大型觀光夜市。"
+        },
+        {
+          "idx": 9,
+          "type": "property",
+          "name": "安平古堡",
+          "tier": 3,
+          "property_price": 140,
+          "intro": "荷蘭東印度公司興建的熱蘭遮城遺址與紅磚瞭望臺。"
+        },
+        {
+          "idx": 10,
+          "type": "property",
+          "name": "安平樹屋",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "百年榕樹氣根盤據德記洋行舊倉庫形成的奇特共生建築。"
+        },
+        {
+          "idx": 11,
+          "type": "property",
+          "name": "億載金城",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "沈葆楨主持興建的二鯤鯓砲台，護城河環繞的西式堡壘。"
+        },
+        {
+          "idx": 12,
+          "type": "property",
+          "name": "漁光島",
+          "tier": 1,
+          "property_price": 90,
+          "intro": "過漁光大橋即達的月牙灣沙灘與木麻黃森林步道。"
+        },
+        {
+          "idx": 13,
+          "type": "property",
+          "name": "四草隧道",
+          "tier": 2,
+          "property_price": 110,
+          "intro": "紅樹林交織成綠色拱門水道的台江生態奇景。"
+        },
+        {
+          "idx": 14,
+          "type": "event",
+          "name": "府城廟會",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：熱鬧滾滾的傳統慶典與民俗活動。"
+        },
+        {
+          "idx": 15,
+          "type": "property",
+          "name": "七股鹽山",
+          "tier": 1,
+          "property_price": 90,
+          "intro": "見證臺灣西南沿海百年曬鹽產業歷史的白色山丘。"
+        },
+        {
+          "idx": 16,
+          "type": "property",
+          "name": "井仔腳鹽田",
+          "tier": 1,
+          "property_price": 90,
+          "intro": "北門區現存最古老的瓦盤鹽田，夕陽倒映如畫。"
+        },
+        {
+          "idx": 17,
+          "type": "property",
+          "name": "關子嶺溫泉",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "全臺罕見的黑色泥漿溫泉，泉質滑潤獨特。"
+        },
+        {
+          "idx": 18,
+          "type": "property",
+          "name": "藍晒圖園區",
+          "tier": 1,
+          "property_price": 90,
+          "intro": "舊司法宿舍群改建的立體藍晒線條文創聚落。"
+        },
+        {
+          "idx": 19,
+          "type": "property",
+          "name": "奇美博物館",
+          "tier": 3,
+          "property_price": 150,
+          "intro": "西洋古典宮殿外觀與阿波羅噴泉迎接旅人的藝術殿堂。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "花蓮縣",
+      "theme": "山海探索",
+      "desc": "太魯閣峽谷大理岩壁、縱谷花海與太平洋鯨豚共舞的自然秘境。",
+      "event_cost": 60,
+      "event_reward": 30,
+      "tiles": [
+        {
+          "idx": 0,
+          "type": "start",
+          "name": "起點",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "從花蓮市區啟程，展開山海自然知識探險！"
+        },
+        {
+          "idx": 1,
+          "type": "property",
+          "name": "花蓮港",
+          "tier": 1,
+          "property_price": 80,
+          "intro": "太平洋賞鯨船出航母港，外海常見飛旋海豚躍出水面。"
+        },
+        {
+          "idx": 2,
+          "type": "property",
+          "name": "松園別館",
+          "tier": 1,
+          "property_price": 80,
+          "intro": "美崙山坡上的日治時期兵事部建築，老松成蔭俯瞰海景。"
+        },
+        {
+          "idx": 3,
+          "type": "event",
+          "name": "東大門夜市",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：四大主題夜市匯聚的原民與在地美食體驗。"
+        },
+        {
+          "idx": 4,
+          "type": "property",
+          "name": "慶修院",
+          "tier": 1,
+          "property_price": 90,
+          "intro": "吉安鄉保存完整的日治時期日式木造佛寺與八十八尊石佛。"
+        },
+        {
+          "idx": 5,
+          "type": "property",
+          "name": "七星潭",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "面向太平洋的新月形礫石海灣，聽浪聲看戰機起降。"
+        },
+        {
+          "idx": 6,
+          "type": "property",
+          "name": "清水斷崖",
+          "tier": 2,
+          "property_price": 110,
+          "intro": "蘇花公路上垂直落入太平洋的壯麗斷崖海岸線。"
+        },
+        {
+          "idx": 7,
+          "type": "event",
+          "name": "山海步道",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：山區天候變化與自然生態小插曲。"
+        },
+        {
+          "idx": 8,
+          "type": "property",
+          "name": "太魯閣",
+          "tier": 3,
+          "property_price": 130,
+          "intro": "立霧溪切穿大理岩形成的世界級峽谷地形與燕子口奇觀。"
+        },
+        {
+          "idx": 9,
+          "type": "property",
+          "name": "天祥",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "中橫公路太魯閣段的重要河階台地與休憩站。"
+        },
+        {
+          "idx": 10,
+          "type": "property",
+          "name": "鯉魚潭",
+          "tier": 1,
+          "property_price": 90,
+          "intro": "壽豐鄉花東縱谷面積最大的內陸湖泊，適合踩天鵝船。"
+        },
+        {
+          "idx": 11,
+          "type": "property",
+          "name": "雲山水",
+          "tier": 1,
+          "property_price": 90,
+          "intro": "落羽松林立與跳石瀑布交織的夢幻湖泊景觀。"
+        },
+        {
+          "idx": 12,
+          "type": "property",
+          "name": "光復糖廠",
+          "tier": 1,
+          "property_price": 80,
+          "intro": "日式木屋宿舍群與最受遊客歡迎的手工冰棒消暑聖地。"
+        },
+        {
+          "idx": 13,
+          "type": "property",
+          "name": "大農大富",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "平地森林園區，春季夜晚點點螢火蟲飛舞林間。"
+        },
+        {
+          "idx": 14,
+          "type": "event",
+          "name": "賞鯨與市集",
+          "tier": 0,
+          "property_price": 0,
+          "intro": "城市事件格：原民豐年祭市集與海洋生態導覽。"
+        },
+        {
+          "idx": 15,
+          "type": "property",
+          "name": "林田山",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "舊稱摩里薩卡，曾為臺灣三大林場之一的檜木文化園區。"
+        },
+        {
+          "idx": 16,
+          "type": "property",
+          "name": "瑞穗牧場",
+          "tier": 1,
+          "property_price": 80,
+          "intro": "花東縱谷草原上的乳牛牧場，鮮奶與鮮奶饅頭香濃可口。"
+        },
+        {
+          "idx": 17,
+          "type": "property",
+          "name": "瑞穗溫泉",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "富含鐵質呈淡黃色的黃金湯，與紅葉溫泉齊名。"
+        },
+        {
+          "idx": 18,
+          "type": "property",
+          "name": "石梯坪",
+          "tier": 2,
+          "property_price": 100,
+          "intro": "豐濱海岸發達的海蝕平台、單面山與壺穴地質教室。"
+        },
+        {
+          "idx": 19,
+          "type": "property",
+          "name": "六十石山",
+          "tier": 3,
+          "property_price": 130,
+          "intro": "每年夏季滿山遍野金針花海與縱谷雲海的絕美山頭。"
+        }
+      ]
+    }
+  ]
+}
